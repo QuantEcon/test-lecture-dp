@@ -1,0 +1,43 @@
+# v0.23.0 staging, piece A (QuantEcon/actions#354): a stand-in for a lecture
+# repository's release workflow. It is added to QuantEcon/test-lecture-dp's
+# default branch by a pull request before the proof, and removed after it.
+# Two questions it settles:
+#   - the proof creates its tag at a commit that holds a workflow file, so
+#     the tag push shows whether the token needs the `workflow` scope;
+#   - the release event's own payload must already list the three assets,
+#     which shows that the release is published only after they are uploaded.
+name: release-check
+
+on:
+  release:
+    types: [published]
+  push:
+    tags: ['publish*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the event
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: echo "event $EVENT at $REF"
+
+      - name: The published release already holds its three assets
+        if: github.event_name == 'release'
+        env:
+          ASSETS: ${{ toJSON(github.event.release.assets.*.name) }}
+        run: |
+          set -euo pipefail
+          echo "assets in the event: $ASSETS"
+          n=$(printf '%s' "$ASSETS" | jq length)
+          for suffix in .tar.gz -checksum.txt -manifest.json; do
+            printf '%s' "$ASSETS" | jq -e --arg s "$suffix" 'any(.[]; endswith($s))' > /dev/null \
+              || { echo "::error::the release was published without its $suffix asset"; exit 1; }
+          done
+          [ "$n" -eq 3 ] || { echo "::error::the release was published with $n assets, not 3"; exit 1; }
+          echo "published with all three assets"
