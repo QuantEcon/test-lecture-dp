@@ -7,7 +7,10 @@
 
 The authoritative *Dynamic Programming* lectures live in
 [QuantEcon/lecture-dp](https://github.com/QuantEcon/lecture-dp) and are published from there.
-Nothing in this repository is published anywhere.
+This repository's own GitHub Pages site serves the monorepo's builds of dp
+while the publishing rehearsal runs (below). Those pages keep the live site's
+addresses in their canonical links, so they point readers and search engines
+there.
 
 ## What this repo is for
 
@@ -27,7 +30,11 @@ somewhere safe to happen.
 - **Now, the rehearsal target.** The publishing rehearsal
   (QuantEcon/project-monorepo#27) releases, deploys and rolls back the
   monorepo's builds here: it is the only place the monorepo may freely push
-  built HTML before a cutover.
+  built HTML before a cutover. QuantEcon/lectures' `publish.yml` makes each
+  `publish-*` release here with the quantecon-lectures App's token, and
+  `.github/workflows/deploy-release.yml`, QuantEcon/actions' template, deploys
+  it to this repository's Pages site and reads it back; a dispatch with an
+  earlier tag rolls the site back.
 
 ## Lifecycle
 
