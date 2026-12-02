@@ -1,10 +1,11 @@
 # The test double's caller, for the publishing rehearsal
 # (QuantEcon/project-monorepo#27): QuantEcon/actions'
-# templates/deploy-release.yml at v0 (v0.23.0, b13fc24), copied unchanged
-# below the line, so the rehearsal tries the file a series will hold after its
-# cutover. The releases it deploys come from QuantEcon/lectures' publish.yml,
-# made with the quantecon-lectures App's token. No notebooks-repository yet:
-# the rehearsal's notebooks step has its own approval.
+# templates/deploy-release.yml at v0 (v0.23.0, b13fc24), copied below the
+# line, so the rehearsal tries the file a series will hold after its cutover.
+# The releases it deploys come from QuantEcon/lectures' publish.yml, made with
+# the quantecon-lectures App's token. The one change from the template is its
+# prerequisite 6, for the rehearsal's notebooks step: the three lines below
+# are uncommented, naming the scratch QuantEcon/test-lecture-dp.notebooks.
 # ---------------------------------------------------------------------------
 # Deploy Release Workflow (GitHub Pages)
 #
@@ -89,6 +90,6 @@ jobs:
     with:
       tag: ${{ inputs.tag }}
       # asset-name: 'lecture-python-html'   # Only if a release holds two archives for its tag
-      # notebooks-repository: 'QuantEcon/lecture-python-intro.notebooks'   # Prerequisite 6
-    # secrets:
-    #   notebooks-token: ${{ secrets.QUANTECON_SERVICES_PAT }}   # Can push to notebooks-repository
+      notebooks-repository: 'QuantEcon/test-lecture-dp.notebooks'   # Prerequisite 6
+    secrets:
+      notebooks-token: ${{ secrets.QUANTECON_SERVICES_PAT }}   # Can push to notebooks-repository

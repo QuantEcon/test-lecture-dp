@@ -34,7 +34,10 @@ somewhere safe to happen.
   `publish-*` release here with the quantecon-lectures App's token, and
   `.github/workflows/deploy-release.yml`, QuantEcon/actions' template, deploys
   it to this repository's Pages site and reads it back; a dispatch with an
-  earlier tag rolls the site back.
+  earlier tag rolls the site back. Each deploy also mirrors the release's
+  notebooks into the scratch companion
+  [QuantEcon/test-lecture-dp.notebooks](https://github.com/QuantEcon/test-lecture-dp.notebooks),
+  which is retired with this repository.
 
 ## Lifecycle
 
