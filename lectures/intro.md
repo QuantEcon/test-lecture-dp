@@ -15,3 +15,5 @@ This website presents a set of lectures on dynamic programming for Economists us
 
 ```{tableofcontents}
 ```
+
+<!-- auto-close live test 2, second push: now under lectures/ -->
