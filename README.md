@@ -47,3 +47,5 @@ Created 2026-07-09 for the monorepo's M2 development phase, as
 source ended on 2026-11-03, when the monorepo switched to the real
 `lecture-dp`. The repository stays as the rehearsal target, and is retired by
 the cutover of `dp` (QuantEcon/project-monorepo#85), not before.
+
+<!-- auto-close live test 2, 14 Dec 2026 -->
