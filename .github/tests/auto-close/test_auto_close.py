@@ -397,7 +397,7 @@ class ThePersonsPullRequest(unittest.TestCase):
         self.assertEqual([c["method"] for c in r.writes], ["POST", "PATCH"])
         self.assertEqual(r.commented[0]["path"], f"repos/{REPO}/issues/13/comments")
         self.assertEqual(r.closed[0]["path"], f"repos/{REPO}/pulls/13")
-        self.assertIn("::notice::Closed #13 (changed files under lectures/: 1 of 2)", r.stdout)
+        self.assertIn("::notice::Closed #13 (changed files under lectures/ or .relay/: 1 of 2)", r.stdout)
 
     def test_the_comment(self):
         body = run_step(opened(PERSON_PR), LECTURE).commented[0]["body"]["body"]
@@ -410,6 +410,7 @@ class ThePersonsPullRequest(unittest.TestCase):
             "(https://github.com/QuantEcon/lectures/blob/main/CONTRIBUTING.md#proposing-a-change-to-a-lecture)",
             f"`gh pr diff 13 --repo {REPO} | git apply -3`",
             f"(https://github.com/{REPO}/actions/runs/4242)",
+            "what is under `lectures/` and `.relay/` changes only when QuantEcon/lectures delivers a new copy",
             "has been closed",
         ):
             self.assertIn(text, body)
@@ -421,12 +422,13 @@ class ThePersonsPullRequest(unittest.TestCase):
             with self.subTest(files=[f["filename"] for f in files]):
                 r = run_step(opened(PERSON_PR), files)
                 self.assertEqual((r.returncode, r.writes), (0, []), r.stderr)
-                self.assertIn("none under lectures/: left open", r.stdout)
+                self.assertIn("none under lectures/ or .relay/: left open", r.stdout)
                 self.assertNotIn(f"repos/{REPO}/issues/13/comments", [c["path"] for c in r.calls])
 
-    def test_paths_that_only_look_like_lectures_are_left_open(self):
+    def test_paths_that_only_look_like_lectures_or_the_record_are_left_open(self):
         near = [file_entry(p) for p in ("lectures_old/a.md", "docs/lectures/a.md", "Lectures/a.md",
-                                        "lectures", ".relay/delivered.json")]
+                                        "lectures", ".relay", ".relayed/x.json", "relay/x.json",
+                                        "docs/.relay/delivered.json")]
         r = run_step(opened(PERSON_PR), near)
         self.assertEqual((r.returncode, r.writes), (0, []), r.stderr)
 
@@ -516,11 +518,22 @@ class TheFileList(unittest.TestCase):
         r = run_step(opened(PERSON_PR), [], files_pages=pages, total=3500)
         self.assertEqual([c["method"] for c in r.writes], ["POST", "PATCH"])
 
-    def test_another_prefix_can_be_added(self):
-        relay_record = [file_entry(".relay/delivered.json")]
-        self.assertEqual(run_step(opened(PERSON_PR), relay_record).writes, [])
-        r = run_step(opened(PERSON_PR), relay_record, env={"PREFIXES": "lectures/ .relay/"})
-        self.assertEqual([c["method"] for c in r.writes], ["POST", "PATCH"])
+    def test_the_relays_record_is_guarded_too(self):
+        for files in ([file_entry(".relay/delivered.json")],
+                      [file_entry(".relay/delivered.json", "removed")],
+                      [file_entry("notes/delivered.json", "renamed", ".relay/delivered.json")]):
+            with self.subTest(files=files):
+                r = run_step(opened(PERSON_PR), files)
+                self.assertEqual([c["method"] for c in r.writes], ["POST", "PATCH"], r.stderr)
+                self.assertIn("::notice::Closed #13 (changed files under lectures/ or .relay/: 1 of 1)", r.stdout)
+
+    def test_the_prefixes_are_read_from_the_env(self):
+        record = [file_entry(".relay/delivered.json")]
+        self.assertEqual(run_step(opened(PERSON_PR), record, env={"PREFIXES": "lectures/"}).writes, [])
+        r = run_step(opened(PERSON_PR), LECTURE, env={"PREFIXES": "lectures/"})
+        body = r.commented[0]["body"]["body"]
+        self.assertIn("what is under `lectures/` changes only when", body)
+        self.assertIn("::notice::Closed #13 (changed files under lectures/: 1 of 1)", r.stdout)
 
     def test_a_path_cannot_write_a_workflow_command(self):
         files = [file_entry("::error::injected", "renamed", "lectures/a.md"),
@@ -528,7 +541,7 @@ class TheFileList(unittest.TestCase):
         r = run_step(opened(PERSON_PR), files)
         self.assertEqual([c["method"] for c in r.writes], ["POST", "PATCH"])
         commands = [line for line in r.stdout.splitlines() if line.lstrip().startswith("::")]
-        self.assertEqual(commands, ["::notice::Closed #13 (changed files under lectures/: 2 of 2)"])
+        self.assertEqual(commands, ["::notice::Closed #13 (changed files under lectures/ or .relay/: 2 of 2)"])
 
 
 class WhenACallFails(unittest.TestCase):
@@ -555,6 +568,9 @@ class TheWorkflowFile(unittest.TestCase):
         self.assertEqual(list(ON), ["pull_request_target"])
         self.assertEqual(ON["pull_request_target"],
                          {"types": ["opened", "synchronize", "reopened", "ready_for_review"]})
+
+    def test_the_guarded_prefixes(self):
+        self.assertEqual(JOB["env"]["PREFIXES"], "lectures/ .relay/")
 
     def test_the_permissions(self):
         self.assertEqual(WF["permissions"], {})

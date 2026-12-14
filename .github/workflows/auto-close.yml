@@ -4,10 +4,11 @@ name: Auto-close
 # step 4). The series' lectures are edited in QuantEcon/lectures, and its
 # lectures/ tree here changes only by the relay's deliveries: pull requests
 # the quantecon-lectures App opens from a branch of this repository and
-# merges by rebase (QuantEcon/lectures' .github/workflows/relay.yml). Any
-# other pull request that touches lectures/ is closed, with a comment that
-# sends its author to QuantEcon/lectures. One that touches nothing under
-# lectures/ is left open.
+# merges by rebase (QuantEcon/lectures' .github/workflows/relay.yml), which
+# also write the relay's record, .relay/delivered.json. Any other pull
+# request that touches lectures/ or .relay/ (PREFIXES below) is closed, with
+# a comment that sends its author to QuantEcon/lectures. One that touches
+# neither is left open.
 #
 # WHAT IT READS: the pull request, its list of changed files and its
 # comments, through the API, and nothing else. It never checks out the pull
@@ -22,10 +23,10 @@ name: Auto-close
 #   opened            the case it is for; a draft is closed too, before its
 #                     author does more work on it.
 #   synchronize       a push: a pull request left open because it touched
-#                     nothing under lectures/ is closed once a push makes it
+#                     nothing under PREFIXES is closed once a push makes it
 #                     touch something there.
 #   reopened          a closed one reopened, by its author or anyone else, is
-#                     closed again if it still touches lectures/, without a
+#                     closed again if it still touches PREFIXES, without a
 #                     second comment (the first is found by its marker).
 #   ready_for_review  a draft opened before this workflow was in place.
 # Every base branch: a cut-over series takes no lecture change on any.
@@ -86,19 +87,28 @@ jobs:
       # The relay's bot user (quantecon-lectures[bot]): the one author whose
       # pull requests are never closed.
       RELAY_BOT_ID: '338340370'
-      # The paths that only the relay changes: a space-separated list of
-      # prefixes.
-      PREFIXES: 'lectures/'
+      # The paths that only the relay changes, as a space-separated list of
+      # prefixes: the series' lectures, and the relay's record of what it
+      # delivered (.relay/delivered.json), which sets what the next delivery
+      # deletes.
+      PREFIXES: 'lectures/ .relay/'
       # Where the comment sends the author.
       MONOREPO: QuantEcon/lectures
     steps:
-      - name: Close a pull request that touches lectures/, unless it is the relay's
+      - name: Close a pull request that touches what only the relay changes, unless it is the relay's
         shell: bash
         run: |
           set -euo pipefail
           repo="$GITHUB_REPOSITORY"
           tmp="${RUNNER_TEMP:-/tmp}/auto-close"
           mkdir -p "$tmp"
+          # The prefixes as the log ("a/ or b/") and the comment ("`a/` and `b/`") name them.
+          in_log=""
+          in_comment=""
+          for prefix in $PREFIXES; do
+            in_log="${in_log:+$in_log or }$prefix"
+            in_comment="${in_comment:+$in_comment and }\`$prefix\`"
+          done
 
           gh api "repos/$repo/pulls/$NUMBER" > "$tmp/pr.json"
           author=$(jq -r '"\(.user.login // "a deleted account") (\(.user.type // "no type"), id \(.user.id // "none"))"' "$tmp/pr.json")
@@ -133,14 +143,14 @@ jobs:
 
           if [ "$touched" = 0 ]; then
             if [ "$listed" -lt "$total" ]; then
-              echo "::error::GitHub lists $listed of the $total files #$NUMBER changes, and none is under $PREFIXES: whether the rest are cannot be read, so it is left open; look at it by hand"
+              echo "::error::GitHub lists $listed of the $total files #$NUMBER changes, and none is under $in_log: whether the rest are cannot be read, so it is left open; look at it by hand"
               exit 1
             fi
-            echo "#$NUMBER changes $total files, none under $PREFIXES: left open."
+            echo "#$NUMBER changes $total files, none under $in_log: left open."
             exit 0
           fi
           # Each path quoted, so that none can start a line with a workflow command.
-          echo "#$NUMBER's changed files under $PREFIXES: $touched of $total; the first 20:"
+          echo "#$NUMBER's changed files under $in_log: $touched of $total; the first 20:"
           jq -r '.[:20][] | "  - " + @json' "$tmp/touched.json"
 
           marker='<!-- auto-close: lectures -->'
@@ -151,7 +161,7 @@ jobs:
             server="${GITHUB_SERVER_URL:-https://github.com}"
             cat > "$tmp/comment.md" <<EOF
           $marker
-          Thank you for this pull request. This series is now built and published from [$MONOREPO]($server/$MONOREPO), as the note at the top of [this repository's README]($server/$repo#readme) says. Its lectures are no longer edited here, and \`lectures/\` changes only when $MONOREPO delivers a new copy, so this pull request, which changes \`lectures/\`, has been closed.
+          Thank you for this pull request. This series is now built and published from [$MONOREPO]($server/$MONOREPO), as the note at the top of [this repository's README]($server/$repo#readme) says. Its lectures are no longer edited here: what is under $in_comment changes only when $MONOREPO delivers a new copy. This pull request changes files there, so it has been closed.
 
           Please propose the change in $MONOREPO instead: its [contributing guide]($server/$MONOREPO/blob/main/CONTRIBUTING.md#proposing-a-change-to-a-lecture) says how, and where each lecture is edited. The lectures keep their paths there, so a change to one can usually be ported as it is: in a clone of $MONOREPO, run \`gh pr diff $NUMBER --repo $repo | git apply -3\`. A change to this repository's other files is welcome in a pull request of its own.
 
@@ -163,4 +173,4 @@ jobs:
           fi
 
           gh api -X PATCH "repos/$repo/pulls/$NUMBER" -f state=closed > /dev/null
-          echo "::notice::Closed #$NUMBER (changed files under $PREFIXES: $touched of $total)"
+          echo "::notice::Closed #$NUMBER (changed files under $in_log: $touched of $total)"
