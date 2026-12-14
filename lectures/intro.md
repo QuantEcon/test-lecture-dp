@@ -15,3 +15,5 @@ This website presents a set of lectures on dynamic programming for Economists us
 
 ```{tableofcontents}
 ```
+
+<!-- auto-close live test, 14 Dec 2026: this pull request should be closed by the workflow -->
