@@ -370,6 +370,8 @@ class TheRelaysDeliveryIsNeverClosed(unittest.TestCase):
                     self.assertEqual(r.writes, [])
                     self.assertEqual([c["path"] for c in r.calls], [f"repos/{REPO}/pulls/9"])
                     self.assertIn("the relay's delivery: left as it is", r.stdout)
+                    # A warning for anyone but the bot itself: a person, or another bot.
+                    self.assertEqual("::warning::" in r.stdout, sender is not RELAY_BOT, r.stdout)
 
     def test_a_push_by_a_person_to_it_is_reported_and_left(self):
         payload = {"action": "synchronize", "pull_request": opened(RELAY_PR), "sender": PERSON}
@@ -412,6 +414,8 @@ class ThePersonsPullRequest(unittest.TestCase):
             f"(https://github.com/{REPO}/actions/runs/4242)",
             "what is under `lectures/` and `.relay/` changes only when QuantEcon/lectures delivers a new copy",
             "has been closed",
+            "A lecture keeps its path there, `lectures/<name>.md`, so a change to a lecture's text",
+            "The table of contents and the configuration are under `sites/` there, and figures may sit elsewhere, so port those by hand.",
         ):
             self.assertIn(text, body)
         self.assertNotIn("${", body)
@@ -451,9 +455,28 @@ class ThePersonsPullRequest(unittest.TestCase):
         r = run_step(opened(PERSON_PR), LECTURE, action="reopened", comments=theirs)
         self.assertEqual([c["method"] for c in r.writes], ["POST", "PATCH"])
 
+    def test_another_actions_comment_does_not_stop_the_comment(self):
+        other = comment(ACTIONS_BOT, "A comment from another workflow, with no marker.")
+        r = run_step(opened(PERSON_PR), LECTURE, action="reopened", comments=[other])
+        self.assertEqual([c["method"] for c in r.writes], ["POST", "PATCH"])
+
+    def test_retargeted_it_is_read_again(self):
+        pr = opened(PERSON_PR)
+        retarget = {"action": "edited", "pull_request": pr, "sender": PERSON,
+                    "changes": {"base": {"ref": {"from": "an-old-branch"}, "sha": {"from": "0" * 40}}}}
+        retitle = {"action": "edited", "pull_request": pr, "sender": PERSON, "changes": {"title": {"from": "x"}}}
+        self.assertTrue(job_runs(retarget))
+        self.assertFalse(job_runs(retitle))
+        r = run_step(pr, README + LECTURE, action="edited")
+        self.assertEqual([c["method"] for c in r.writes], ["POST", "PATCH"])
+
     def test_a_rename_out_of_lectures_closes_it(self):
         r = run_step(opened(PERSON_PR), [file_entry("notes/intro.md", "renamed", "lectures/intro.md")])
         self.assertEqual([c["method"] for c in r.writes], ["POST", "PATCH"])
+
+    def test_a_copy_out_of_lectures_is_left_open(self):
+        r = run_step(opened(PERSON_PR), [file_entry("notes/intro.md", "copied", "lectures/intro.md")])
+        self.assertEqual((r.returncode, r.writes), (0, []), r.stderr)
 
     def test_a_draft_is_closed_and_so_is_one_marked_ready(self):
         for action in ("opened", "ready_for_review"):
@@ -511,7 +534,8 @@ class TheFileList(unittest.TestCase):
         r = run_step(opened(PERSON_PR), [], files_pages=pages, total=3500)
         self.assertNotEqual(r.returncode, 0)
         self.assertEqual(r.writes, [])
-        self.assertIn("::error::GitHub lists 3000 of the 3500 files #13 changes", r.stdout)
+        self.assertIn("::error::GitHub lists 3000 of the 3500 files #13 changes (its API stops at 3000)", r.stdout)
+        self.assertIn("close it by hand with the pointer to QuantEcon/lectures.", r.stdout)
 
     def test_a_list_cut_short_with_a_lecture_in_it_is_closed(self):
         pages = [[file_entry(f"docs/{p}-{i}.md") for i in range(100)] for p in range(29)] + [LECTURE * 100]
@@ -567,7 +591,11 @@ class TheWorkflowFile(unittest.TestCase):
     def test_the_trigger(self):
         self.assertEqual(list(ON), ["pull_request_target"])
         self.assertEqual(ON["pull_request_target"],
-                         {"types": ["opened", "synchronize", "reopened", "ready_for_review"]})
+                         {"types": ["opened", "synchronize", "reopened", "ready_for_review", "edited"]})
+
+    def test_one_run_at_a_time_for_each_pull_request(self):
+        self.assertEqual(WF["concurrency"], {"group": "auto-close-${{ github.event.pull_request.number }}",
+                                             "cancel-in-progress": False})
 
     def test_the_guarded_prefixes(self):
         self.assertEqual(JOB["env"]["PREFIXES"], "lectures/ .relay/")
@@ -582,7 +610,9 @@ class TheWorkflowFile(unittest.TestCase):
         self.assertNotIn("uses", JOB)
         self.assertNotIn("actions/checkout", WORKFLOW.read_text())
         self.assertNotIn("secrets.", WORKFLOW.read_text())
-        self.assertNotIn("git ", STEP["run"].replace("git apply -3", ""))
+        for fetch in ("git fetch", "git clone", "git checkout", "git switch", "gh pr checkout", "gh repo clone",
+                      "head.sha", "head.ref", "head.repo", "curl", "wget"):
+            self.assertNotIn(fetch, STEP["run"])
 
     def test_no_expression_in_the_script(self):
         self.assertNotIn("${{", STEP["run"])
