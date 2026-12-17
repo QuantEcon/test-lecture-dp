@@ -29,7 +29,7 @@ In addition to what's in Anaconda, this lecture uses the  library:
 ---
 tags: [hide-output]
 ---
-!pip install --upgrade quantecon
+!pip install quantecon
 ```
 
 ## Overview
@@ -84,7 +84,7 @@ import scipy.linalg as la
 
 ### Relationship to other lectures
 
-This lecture can be viewed as a followup to [Optimal Savings II: LQ Techniques](https://python-intro.quantecon.org/perm_income_cons.html)
+This lecture can be viewed as a followup to {doc}`perm_income_cons`
 
 This lecture is also a prologomenon to a lecture on tax-smoothing {doc}`Tax Smoothing with Complete and Incomplete Markets <smoothing_tax>`
 
@@ -118,7 +118,7 @@ one-period return $\beta^{-1}$.
 ## Linear state space version of complete markets model
 
 We'll study a complete markets model adapted to  a setting with a continuous Markov state like that
-in the [first lecture on the permanent income model](https://python-intro.quantecon.org/perm_income.html).
+in the [first lecture on the permanent income model](perm_income.md).
 
 In that model
 
@@ -260,7 +260,7 @@ model, $c_t = \bar c, \forall t \geq 0$ is determined by {eq}`cs_16`
 and the consumer's debt is the fixed function of
 the state $x_t$ described by {eq}`cs_15`.
 
-Please recall that in the LQ permanent income model studied in  [permanent income model](https://python-intro.quantecon.org/perm_income.html), the state is
+Please recall that in the LQ permanent income model studied in  [permanent income model](perm_income.md), the state is
 $x_t, b_t$, where $b_t$ is a complicated function of past state vectors $x_{t-j}$.
 
 Notice that in contrast to that incomplete markets model, at time $t$ the state vector is $x_t$ alone  in our complete markets model.
@@ -359,7 +359,7 @@ In the above graph, please note that:
 ### Incomplete markets version
 
 The incomplete markets version of the model with nonfinancial income being governed by a linear state space system
-is described in  [permanent income model](https://python-intro.quantecon.org/perm_income_cons.html).
+is described in  [permanent income model](perm_income_cons.md).
 
 In that incomplete markerts setting, consumption follows a random walk and the consumer's debt follows a process with a unit root.
 
@@ -790,7 +790,7 @@ For our assumed quadratic utility function this implies
 
 which for our finite-state Markov setting is Hall's (1978) conclusion that consumption follows a random walk.
 
-As we saw in  our [first lecture on the permanent income model](https://python-intro.quantecon.org/perm_income.html),
+As we saw in  our [first lecture on the permanent income model](perm_income.md),
 this leads to
 
 ```{math}
