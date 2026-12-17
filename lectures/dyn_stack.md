@@ -26,7 +26,7 @@ In addition to what's in Anaconda, this lecture will need the following librarie
 ---
 tags: [hide-output]
 ---
-!pip install --upgrade quantecon
+!pip install quantecon
 ```
 
 ## Overview
@@ -39,7 +39,7 @@ and for all by the Stackelberg leader at time $0$.
 To facilitate computation and interpretation, we formulate things in a
 context that allows us to apply dynamic programming for linear-quadratic models.
 
-Technically, our calculations are closely related to ones described [this lecture](https://python.quantecon.org/lagrangian_lqdp.html).
+Technically, our calculations are closely related to ones described [this lecture](lagrangian_lqdp.md).
 
 From the beginning, we carry along a linear-quadratic model of duopoly in
 which firms face adjustment costs that make them want to forecast
@@ -321,7 +321,7 @@ problems of which our duopoly model is an instance.
 
 We use the optimal linear regulator (a.k.a. the linear-quadratic dynamic
 programming problem described in [LQ Dynamic Programming
-problems](https://python-intro.quantecon.org/lqcontrol.html)) to
+problems](lqcontrol.md)) to
 represent a Stackelberg leader's problem recursively.
 
 Let $z_t$ be an $n_z \times 1$ vector of **natural
@@ -516,7 +516,7 @@ $$
 -y' P y = {\rm max}_{  u, y^*} \left\{ -  y' R y -   u'Q     u - \beta y^{* \prime} P y^* \right\}
 $$
 
-which as in lecture [linear regulator](https://python-intro.quantecon.org/lqcontrol.html) gives
+which as in lecture [linear regulator](lqcontrol.md) gives
 rise to the algebraic matrix Riccati equation
 
 $$

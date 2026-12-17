@@ -31,7 +31,7 @@ from scipy.linalg import schur
 This is a sequel to this lecture {doc}`linear quadratic dynamic programming <lqcontrol>`
 
 It can also be regarded as presenting **invariant subspace** techniques that extend ones that 
-we encountered earlier in this lecture {doc}`stability in linear rational expectations models<intermediate:re_with_feedback>`
+we encountered earlier in this lecture {doc}`stability in linear rational expectations models<re_with_feedback>`
 
 We present a Lagrangian formulation of an infinite horizon linear quadratic undiscounted dynamic programming problem.
 
@@ -63,7 +63,7 @@ These invariant subspace formulations of LQ dynamic programming problems provide
 While most of this lecture focuses on undiscounted problems, later sections describe handy ways of transforming discounted problems to undiscounted ones.
 
 The techniques in this lecture will prove useful when we study Stackelberg and Ramsey problem in
-[this lecture](https://python-advanced.quantecon.org/dyn_stack.html). 
+[this lecture](dyn_stack.md). 
 
 
   
@@ -824,7 +824,7 @@ which in the special case that $\beta = 1$ agrees with equation {eq}`lag-lqdp-eq
 
 +++
 
-By staring at system {eq}`eq663`, we can infer  identities that shed light on the structure of optimal linear regulator problems, some of which will be useful in [this lecture](https://python-advanced.quantecon.org/dyn_stack.html) when we apply and  extend the methods of this lecture to study Stackelberg and Ramsey problems.
+By staring at system {eq}`eq663`, we can infer  identities that shed light on the structure of optimal linear regulator problems, some of which will be useful in [this lecture](dyn_stack.md) when we apply and  extend the methods of this lecture to study Stackelberg and Ramsey problems.
 
 First, note that the first block of equation system {eq}`eq663` asserts that when  $\mu_{t+1} = P x_{t+1}$, then   
 
