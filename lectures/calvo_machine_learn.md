@@ -399,9 +399,9 @@ We use the following imports in this lecture
 ```{code-cell} ipython3
 :tags: [hide-output]
 
-!pip install quantecon
-!pip install optax
-!pip install statsmodels
+!pip install --upgrade quantecon
+!pip install --upgrade optax
+!pip install --upgrade statsmodels
 ```
 
 ```{code-cell} ipython3

@@ -26,14 +26,14 @@ In addition to what's in Anaconda, this lecture employs the following libraries:
 ---
 tags: [hide-output]
 ---
-!pip install quantecon
+!pip install --upgrade quantecon
 ```
 
 ## Overview
 
 In the linear-quadratic
 permanent income of consumption smoothing model described in this
-[quantecon lecture](perm_income_cons.md),
+[quantecon lecture](https://python-intro.quantecon.org/perm_income_cons.html),
 a scalar parameter $\beta \in (0,1)$ plays two roles:
 
 - it is a **discount factor** that the consumer applies to future utilities from consumption
@@ -53,7 +53,7 @@ In this lecture, we assign a third role to $\beta$:
 We study two consumers who have exactly the same
 nonfinancial income process and who both conform to the linear-quadratic
 permanent income of consumption smoothing model described 
-[here](perm_income_cons.md).
+[here](https://python-intro.quantecon.org/perm_income_cons.html).
 
 The two consumers  have different information about their
 future nonfinancial incomes.
@@ -85,7 +85,7 @@ We use the different behaviors of our  consumers as a way to learn about
   model
 - how the Kalman filter introduced in [this lecture](https://python-intro.quantecon.org/kalman.html)
   and/or another representation of the  theory of optimal
-  forecasting introduced in {doc}`this lecture <classical_filtering>`
+  forecasting introduced in {doc}`this lecture <advanced:classical_filtering>`
   embody lessons
   that can be applied to the **news** and **noise** literature
 - ways of representing and computing optimal decision rules in
@@ -96,7 +96,7 @@ We use the different behaviors of our  consumers as a way to learn about
   payments used to service the risk-free government bonds that are issued to finance
   the tax cut
 - a simple application of alternative ways to factor a covariance
-  generating function along lines described in {doc}`this lecture <classical_filtering>`
+  generating function along lines described in {doc}`this lecture <advanced:classical_filtering>`
 
 This lecture can be regarded as an introduction to   **invertibility** issues that take center stage in
 the analysis of **fiscal foresight** by Eric Leeper, Todd Walker, and Susan Yang {cite}`Leeper_Walker_Yang`, as well
@@ -192,7 +192,7 @@ $$
 Let $g_j \equiv E z_t z_{t-j}$ be the $j$th autocovariance
 of the $\{y_t - y_{t-1}\}$ process.
 
-Using calculations in the {doc}`quantecon lecture <classical_filtering>`, where
+Using calculations in the {doc}`quantecon lecture <advanced:classical_filtering>`, where
 $z \in C$ is a complex variable, the **covariance generating
 function** $g (z) =
 \sum_{j=-\infty}^\infty g_j z^j$
@@ -262,7 +262,7 @@ $K = \beta^2, \sigma_a^2 = \beta^{-2} \sigma_\epsilon^2 = \beta^{-2},$
 and $\Sigma = (1-\beta^2) \sigma_\epsilon^2$.
 
 Alternatively, we can  obtain these formulas via the classical filtering theory
-described in {doc}`this lecture <classical_filtering>`.
+described in {doc}`this lecture <advanced:classical_filtering>`.
 
 ## News shocks and less informative shocks
 
@@ -409,7 +409,7 @@ $$
 
 When we computed optimal consumption-saving policies for our  two
 representations {eq}`eqn_1` and {eq}`eqn_2` by using formulas obtained with the difference equation
-approach described in  [quantecon lecture](perm_income_cons.md),
+approach described in  [quantecon lecture](https://python-intro.quantecon.org/perm_income_cons.html),
 we obtained:
 
 **for a consumer having the information assumed in the news
@@ -483,7 +483,7 @@ univariate standardized normal random variables.
 
 These two alternative income processes are ready to be used in the
 framework presented in the section “Comparison with the Difference
-Equation Approach” in thid [quantecon  lecture](perm_income_cons.md).
+Equation Approach” in thid [quantecon  lecture](https://python-intro.quantecon.org/perm_income_cons.html).
 
 All the code that we shall use below is presented in that lecture.
 
@@ -495,10 +495,10 @@ representations {eq}`eqstsp1` and {eq}`eqstsp2`.
 We set the following parameter values
 $\sigma_\epsilon = 1, \sigma_a = \beta^{-1} \sigma_\epsilon = \beta^{-1}$
 where $\beta$ is the **same** value as the discount factor in the
-household’s problem in the LQ savings problem in the [lecture](perm_income_cons.md).
+household’s problem in the LQ savings problem in the [lecture](https://python-intro.quantecon.org/perm_income_cons.html).
 
 For these two representations, we use the code in this
-[lecture](perm_income_cons.md) to
+[lecture](https://python-intro.quantecon.org/perm_income_cons.html) to
 
 - compute optimal decision rules for $c_t, b_t$ for the two types
   of consumers associated with our two representations of nonfinancial
@@ -871,7 +871,7 @@ computed earlier.
 
 ## Another invertibility issue
 
-This {doc}`quantecon lecture <hs_invertibility_example>` contains another example of a shock-invertibility issue that is endemic
+This {doc}`quantecon lecture <advanced:hs_invertibility_example>` contains another example of a shock-invertibility issue that is endemic
 to the LQ permanent income or consumption smoothing model.
 
 The technical issue discussed there is ultimately the source of the shock-invertibility issues discussed by

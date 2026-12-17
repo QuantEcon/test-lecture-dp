@@ -18,7 +18,7 @@ kernelspec:
 </div>
 ```
 
-# Job Search IX: Search with Learning
+# Job Search VIII: Search with Learning
 
 ```{contents} Contents
 :depth: 2
@@ -35,7 +35,7 @@ tags: [hide-output]
 
 ## Overview
 
-In this lecture, we consider an extension of the [previously studied](mccall_model.md) job search model of McCall
+In this lecture, we consider an extension of the [previously studied](https://python.quantecon.org/mccall_model.html) job search model of McCall
 {cite}`McCall1970`.
 
 We'll build on a model of Bayesian learning discussed in [this lecture](https://python.quantecon.org/exchangeable.html) on the topic of exchangeability and its relationship to
@@ -245,12 +245,12 @@ What kind of optimal policy might result from
 {eq}`odu_mvf` and the parameterization specified above?
 
 Intuitively, if we accept at $w_a$ and $w_a\leq w_b$,
-then -- all other things being given -- we should also accept at $w_b$.
+then — all other things being given — we should also accept at $w_b$.
 
 This suggests a policy of accepting whenever $w$ exceeds some
 threshold value $\bar w$.
 
-But $\bar w$ should depend on $\pi$ -- in
+But $\bar w$ should depend on $\pi$ — in
 fact, it should be decreasing in $\pi$ because
 
 - $f$ is a less attractive offer distribution than $g$

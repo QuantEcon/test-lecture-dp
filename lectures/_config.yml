@@ -25,7 +25,7 @@ bibtex_bibfiles:
    - _static/quant-econ.bib
 
 html:
-  baseurl: https://dynamic-programming.quantecon.org/
+  baseurl: https://quantecon.github.io/lecture-dp/
 
 latex:
    latex_documents:
@@ -37,10 +37,6 @@ sphinx:
     bibtex_reference_style: author_year
     suppress_warnings: ["mystnb.unknown_mime_type"]
     nb_merge_streams: true
-    # sphinx-proof
-    proof_minimal_theme: true
-    # sphinx-exercise
-    exercise_style: "solution_follow_exercise"
     nb_mime_priority_overrides: [
        # HTML
        ['html', 'application/vnd.jupyter.widget-view+json', 10],
@@ -84,13 +80,15 @@ sphinx:
       header_organisation_url: https://quantecon.org
       header_organisation: QuantEcon
       repository_url: https://github.com/QuantEcon/lecture-dp
-      download_nb_path: https://dynamic-programming.quantecon.org
+      nb_repository_url: https://github.com/QuantEcon/lecture-dp.notebooks
       path_to_docs: lectures
       twitter: quantecon
       twitter_logo_url: https://assets.quantecon.org/img/qe-twitter-logo.png
       og_logo_url: https://assets.quantecon.org/img/qe-og-logo.png
       description: This website presents a set of lectures on dynamic programming, designed and written by Thomas J. Sargent and John Stachurski.
       keywords: Python, QuantEcon, Quantitative Economics, Economics, Dynamic Programming, Tom J. Sargent, John Stachurski
+      launch_buttons:
+        colab_url                 : https://colab.research.google.com
     intersphinx_mapping: 
       intro: 
         - "https://intro.quantecon.org/"
@@ -117,10 +115,10 @@ sphinx:
     mathjax_path: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
     rediraffe_redirects:
       index_toc.md: intro.md
-    tojupyter_static_file_path: ["_static"]
+    tojupyter_static_file_path: ["source/_static", "_static"]
     tojupyter_target_html: true
-    tojupyter_urlpath: "https://dynamic-programming.quantecon.org/"
-    tojupyter_image_urlpath: "https://dynamic-programming.quantecon.org/_static/"
+    tojupyter_urlpath: "https://quantecon.github.io/lecture-dp/"
+    tojupyter_image_urlpath: "https://quantecon.github.io/lecture-dp/_static/"
     tojupyter_lang_synonyms: ["ipython", "ipython3", "python"]
     tojupyter_kernels:
       python3:

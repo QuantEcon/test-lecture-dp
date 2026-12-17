@@ -159,7 +159,7 @@ issues risk-free debt of different maturities.
 ---
 tags: [hide-output]
 ---
-!pip install quantecon
+!pip install --upgrade quantecon
 ```
 
 Let's start with some standard imports:
@@ -175,7 +175,7 @@ import matplotlib.pyplot as plt
 We begin by solving a version of  {cite}`Barro1979`  by mapping it
 into the original LQ framework.
 
-As mentioned [in this lecture](perm_income_cons.md), the
+As mentioned [in this lecture](https://python-intro.quantecon.org/perm_income_cons.html), the
 Barro model is mathematically isomorphic with the LQ permanent income
 model.
 

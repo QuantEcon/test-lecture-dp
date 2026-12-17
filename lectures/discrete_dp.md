@@ -26,7 +26,7 @@ In addition to what's in Anaconda, this lecture will need the following librarie
 ---
 tags: [hide-output]
 ---
-!pip install quantecon
+!pip install --upgrade quantecon
 ```
 
 ## Overview
@@ -72,8 +72,8 @@ from quantecon.markov import DiscreteDP
 
 We use dynamic programming many applied lectures, such as
 
-* The [shortest path lecture](short_path.md)
-* The [McCall search model lecture](mccall_model.md)
+* The [shortest path lecture](https://python-intro.quantecon.org/short_path.html)
+* The [McCall search model lecture](https://python-intro.quantecon.org/mccall_model.html)
 
 The objective of this lecture is to provide a more systematic and theoretical treatment, including algorithms and implementation while focusing on the discrete case.
 
@@ -613,7 +613,7 @@ For larger problems, you might need to write this code more efficiently by vecto
 
 ## Exercises
 
-In the [stochastic optimal growth lecture](os_stochastic.md) from our intermediate lecture series, we solve a benchmark model that has an analytical solution.
+In the [stochastic optimal growth lecture](https://python-intro.quantecon.org/optgrowth.html) from our introductory lecture series, we solve a benchmark model that has an analytical solution.
 
 The exercise is to replicate this solution using `DiscreteDP`.
 
@@ -621,7 +621,7 @@ The exercise is to replicate this solution using `DiscreteDP`.
 
 ### Setup
 
-Details of the model can be found in [the lecture on optimal growth](os_stochastic.md).
+Details of the model can be found in [the lecture on optimal growth](https://python-intro.quantecon.org/optgrowth.html).
 
 We let $f(k) = k^{\alpha}$ with $\alpha = 0.65$, $u(c) =
 \log c$, and $\beta = 0.95$
@@ -907,7 +907,8 @@ plt.show()
 
 #### Dynamics of the capital stock
 
-Finally, let us plot
+Finally, let us work on [Exercise
+2](https://python.quantecon.org/optgrowth.html#exercises), where we plot
 the trajectories of the capital stock for three different discount
 factors, $0.9$, $0.94$, and $0.98$, with initial
 condition $k_0 = 0.1$.

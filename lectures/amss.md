@@ -48,7 +48,7 @@ In addition to what's in Anaconda, this lecture will need the following librarie
 ---
 tags: [hide-output]
 ---
-!pip install quantecon
+!pip install --upgrade quantecon
 ```
 
 

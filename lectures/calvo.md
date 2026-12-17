@@ -30,7 +30,7 @@ In addition to what's in Anaconda, this lecture will need the following librarie
 ```{code-cell} ipython3
 :tags: [hide-output]
 
-!pip install quantecon
+!pip install --upgrade quantecon
 ```
 
 ## Overview
@@ -64,7 +64,7 @@ We'll use ideas from  papers by Cagan {cite}`Cagan`, Calvo {cite}`Calvo1978`, an
 well as from chapter 19 of {cite}`Ljungqvist2012`.
 
 In addition, we'll use ideas from linear-quadratic dynamic programming
-described in  [Linear Quadratic Control](lqcontrol.md) as applied to Ramsey problems in {doc}`Stackelberg plans <dyn_stack>`.
+described in  [Linear Quadratic Control](https://python-intro.quantecon.org/lqcontrol.html) as applied to Ramsey problems in {doc}`Stackelberg plans <dyn_stack>`.
 
 We  specify model fundamentals  in  ways that allow us to use
 linear-quadratic discounted dynamic programming to compute an optimal government
@@ -79,7 +79,7 @@ In addition to what's in Anaconda, this lecture will use  the following librarie
 ```{code-cell} ipython3
 :tags: [hide-output]
 
-!pip install quantecon
+!pip install --upgrade quantecon
 ```
 
 We'll start with some imports:
@@ -190,7 +190,7 @@ x_{t+1} = A x_t + B \mu_t
 ```
 
 Even though $\theta_0$ is to be determined by our  model and so is not an initial condition,
-as it ordinarily would be in the state-space model described in our lecture on  [Linear Quadratic Control](lqcontrol.md), we nevertheless write the model in the state-space form {eq}`eq_old4`.
+as it ordinarily would be in the state-space model described in our lecture on  [Linear Quadratic Control](https://python-intro.quantecon.org/lqcontrol.html), we nevertheless write the model in the state-space form {eq}`eq_old4`.
 
  
 
@@ -285,7 +285,7 @@ where $\beta \in (0,1)$ is a discount factor.
 
 ```{note}
 We define $ r(x_t,\mu_t) := - s(\theta_t, \mu_t) $   in order to represent  the government's **maximization** problem in terms of our Python code for solving linear quadratic discounted dynamic programs.
-In [first LQ control lecture](lqcontrol.md) and some other  quantecon lectures, we formulated these as **loss minimization** problems.
+In [first LQ control lecture](https://python-intro.quantecon.org/lqcontrol.html) and some other  quantecon lectures, we formulated these as **loss minimization** problems.
 ```
 
 The government's time $t$ continuation value $v_t$ is 
