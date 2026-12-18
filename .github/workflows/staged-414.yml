@@ -1,0 +1,36 @@
+# A staged check of QuantEcon/actions#414, which changes deploy-release's
+# verify: a folder of numbered markers, a new one fetched on each try, and
+# each answer classified. A copy of deploy-release.yml below the line, with
+# the release trigger removed and the reusable workflow pinned to #414's
+# head, so one dispatch on main deploys a release through it (the
+# github-pages environment admits only main). Not for keeping: a second PR
+# removes this file once the run is read. deploy-release.yml is unchanged.
+#   gh workflow run staged-414.yml -f tag=publish-2026-12-05c
+# ---------------------------------------------------------------------------
+name: Staged check of QuantEcon/actions#414 (deploy-release verify), not for keeping
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The tag of the release to deploy, such as publish-2026-11-27'
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    # A called workflow gets at most what its caller grants, and a run whose
+    # called jobs ask for more fails at startup, a rollback's too: reading
+    # the release, the dispatch a release makes, and the Pages deploy.
+    permissions:
+      contents: read            # Required to read the release
+      actions: write            # Required to dispatch the deploy on a release event
+      pages: write              # Required for GitHub Pages deployment
+      id-token: write           # Required for GitHub Pages OIDC
+    uses: quantecon/actions/.github/workflows/deploy-release.yml@7db23fbddcc3f866a3bbe317bfa3c0db4d6857ef   # QuantEcon/actions#414's head
+    with:
+      tag: ${{ inputs.tag }}
+      # asset-name: 'lecture-python-html'   # Only if a release holds two archives for its tag
+      notebooks-repository: 'QuantEcon/test-lecture-dp.notebooks'   # Prerequisite 6
+    secrets:
+      notebooks-token: ${{ secrets.QUANTECON_SERVICES_PAT }}   # Can push to notebooks-repository
